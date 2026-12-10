@@ -1,1 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIKHA Institute | सीखो, समझो और आगे बढ़ो</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Display Serif, Hindi Devanagari, Cursive Callout, and Clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@700&family=Merriweather:ital,wght@0,700;0,900;1,700&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#04143B',
+              900: '#061E54',
+              800: '#0A2558',
+              700: '#10367D',
+            },
+            gold: {
+              300: '#FFE57F',
+              400: '#FFD700',
+              500: '#FFC107',
+              600: '#E5A100',
+            }
+          },
+          fontFamily: {
+            display: ['Merriweather', 'Georgia', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif'],
+            script: ['Kalam', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 10px 28px -5px rgba(6, 30, 84, 0.14), 0 4px 10px -2px rgba(6, 30, 84, 0.08)',
+            'gold-glow': '0 6px 20px rgba(255, 193, 7, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(180deg, #dce9f7 0%, #eef5fc 50%, #dfeaf7 100%);
+      font-family: 'Inter', sans-serif;
+      color: #061E54;
+    }
+
+    /* Metallic Gold Gradient Utilities */
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #FFE066 0%, #FFC107 50%, #D99B00 100%);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(180deg, #FFF199 0%, #FFD700 50%, #E0A800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle Hero Sky & Campus Blur Backdrop */
+    .hero-sky-bg {
+      background:
+        radial-gradient(circle at 22% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.88) 45%, rgba(196, 222, 248, 0.85) 100%);
+    }
+
+    /* Course Icon Card Gradients matching the banner */
+    .tile-maths { background: linear-gradient(180deg, #1E88E5 0%, #0D47A1 100%); }
+    .tile-science { background: linear-gradient(180deg, #43A047 0%, #1B5E20 100%); }
+    .tile-sst { background: linear-gradient(180deg, #FB8C00 0%, #D84315 100%); }
+    .tile-hindi { background: linear-gradient(180deg, #8E24AA 0%, #4A148C 100%); }
+    .tile-english { background: linear-gradient(180deg, #00ACC1 0%, #006064 100%); }
+    .tile-grah { background: linear-gradient(180deg, #EC407A 0%, #AD1457 100%); }
+
+    /* Soft Academic Watermark Pattern for Middle/Bottom Cards */
+    .academic-card-bg {
+      background: linear-gradient(135deg, #d7e8fa 0%, #f4f9ff 48%, #d8e9fa 100%);
+    }
+
+    /* Ribbon tail clip path */
+    .ribbon-banner {
+      clip-path: polygon(0% 0%, 100% 0%, 95% 50%, 100% 100%, 0% 100%, 5% 50%);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-2 sm:py-5 sm:px-4 md:px-6 antialiased selection:bg-gold-400 selection:text-navy-900">
+
+  <!-- Main Container replicating the exact 3-row promotional layout -->
+  <main class="max-w-[1320px] mx-auto space-y-4 sm:space-y-5">
+
+    <!-- ========================================================= -->
+    <!-- 1. TOP HERO BANNER SECTION                                -->
+    <!-- ========================================================= -->
+    <section class="relative overflow-hidden rounded-2xl shadow-card border border-white/80 hero-sky-bg">
+
+      <!-- Subtle decorative campus/sky background illustration -->
+      <div class="absolute inset-0 pointer-events-none opacity-25">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1200 400" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="campusGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#90CAF9" stop-opacity="0.3"/>
+              <stop offset="50%" stop-color="#BBDEFB" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#64B5F6" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="400" fill="url(#campusGrad)"/>
+          <!-- Soft bokeh circles -->
+          <circle cx="520" cy="90" r="65" fill="#ffffff" opacity="0.6"/>
+          <circle cx="640" cy="210" r="90" fill="#ffffff" opacity="0.4"/>
+          <circle cx="960" cy="70" r="80" fill="#A5D6A7" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Bottom-Left Gold & Navy Corner Swoosh -->
+      <svg class="hidden md:block absolute bottom-0 left-0 w-72 h-24 pointer-events-none z-10" viewBox="0 0 300 100" preserveAspectRatio="none">
+        <path d="M0,45 Q120,85 290,100 L0,100 Z" fill="#061E54"/>
+        <path d="M0,38 Q125,82 295,100 L265,100 Q115,86 0,48 Z" fill="#FFC107"/>
+      </svg>
+
+      <!-- Right Dark Navy & Gold Curved Corner Banner ("Your Success Our Mission...") -->
+      <div class="hidden lg:block absolute top-0 right-0 bottom-0 w-[340px] pointer-events-none z-10">
+        <svg class="w-full h-full" viewBox="0 0 340 380" preserveAspectRatio="none">
+          <!-- Deep Navy Right Wedge -->
+          <path d="M135,0 L340,0 L340,380 L15,380 C115,335 190,220 135,0 Z" fill="#061E54"/>
+          <!-- Bright Gold Bottom Wave Swoosh -->
+          <path d="M15,380 C130,345 255,310 340,220 L340,262 C250,335 135,362 45,380 Z" fill="url(#goldSwooshGrad)"/>
+          <path d="M55,380 C155,355 265,335 340,275 L340,380 Z" fill="#0A2D73"/>
+          <defs>
+            <linearGradient id="goldSwooshGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E5A100"/>
+              <stop offset="50%" stop-color="#FFD700"/>
+              <stop offset="100%" stop-color="#FFF176"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- "Your Success Our Mission..." Text Overlay -->
+        <div class="absolute top-6 right-5 text-center transform -rotate-12 select-none">
+          <p class="font-script text-white text-2xl xl:text-3xl leading-none drop-shadow">Your</p>
+          <p class="font-script text-gold-400 text-4xl xl:text-5xl font-bold leading-tight drop-shadow-md">Success</p>
+          <p class="font-script text-white text-2xl xl:text-3xl leading-none drop-shadow">Our Mission...</p>
+          <!-- Yellow brush underline -->
+          <svg class="w-36 h-4 mx-auto mt-1" viewBox="0 0 150 16">
+            <path d="M5,12 Q75,2 145,6" stroke="#FFD700" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Hero Flex/Grid Layout -->
+      <div class="relative z-20 grid grid-cols-1 lg:grid-cols-12 items-center px-4 py-5 sm:px-8 sm:py-6 gap-5 lg:gap-2">
+
+        <!-- LEFT: Custom SVG Circular Emblem Logo for SHIKHA Institute -->
+        <div class="lg:col-span-3 flex justify-center">
+          <div class="w-48 h-48 sm:w-56 sm:h-56 xl:w-60 xl:h-60 drop-shadow-xl transition-transform duration-300 hover:scale-105">
+            <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="emblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF176"/>
+                  <stop offset="45%" stop-color="#FFD700"/>
+                  <stop offset="100%" stop-color="#C78A00"/>
+                </linearGradient>
+                <linearGradient id="emblemNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0E347D"/>
+                  <stop offset="100%" stop-color="#051842"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Outer Gold & Navy Circle -->
+              <circle cx="150" cy="142" r="122" fill="#FFFFFF" stroke="url(#emblemGold)" stroke-width="7"/>
+              <circle cx="150" cy="142" r="113" fill="none" stroke="#061E54" stroke-width="9"/>
+              <circle cx="150" cy="142" r="106" fill="#FFFFFF" stroke="url(#emblemGold)" stroke-width="2.5"/>
+
+              <!-- Left Laurel Wreath (Golden Leaves) -->
+              <g fill="url(#emblemGold)" stroke="#9A6700" stroke-width="0.6">
+                <ellipse cx="66" cy="182" rx="11" ry="5" transform="rotate(-55 66 182)"/>
+                <ellipse cx="57" cy="164" rx="11" ry="5" transform="rotate(-72 57 164)"/>
+                <ellipse cx="53" cy="144" rx="11" ry="5" transform="rotate(-88 53 144)"/>
+                <ellipse cx="56" cy="123" rx="11" ry="5" transform="rotate(-105 56 123)"/>
+                <ellipse cx="64" cy="103" rx="11" ry="5" transform="rotate(-122 64 103)"/>
+                <ellipse cx="77" cy="86" rx="10" ry="4.5" transform="rotate(-138 77 86)"/>
+                <ellipse cx="92" cy="72" rx="9" ry="4" transform="rotate(-152 92 72)"/>
+                <!-- Inner wreath leaves -->
+                <ellipse cx="77" cy="172" rx="9" ry="4" transform="rotate(-25 77 172)"/>
+                <ellipse cx="69" cy="153" rx="9" ry="4" transform="rotate(-40 69 153)"/>
+                <ellipse cx="67" cy="133" rx="9" ry="4" transform="rotate(-55 67 133)"/>
+                <ellipse cx="71" cy="113" rx="9" ry="4" transform="rotate(-70 71 113)"/>
+                <ellipse cx="81" cy="96" rx="8.5" ry="3.8" transform="rotate(-85 81 96)"/>
+              </g>
+
+              <!-- Right Laurel Wreath (Golden Leaves) -->
+              <g fill="url(#emblemGold)" stroke="#9A6700" stroke-width="0.6">
+                <ellipse cx="234" cy="182" rx="11" ry="5" transform="rotate(55 234 182)"/>
+                <ellipse cx="243" cy="164" rx="11" ry="5" transform="rotate(72 243 164)"/>
+                <ellipse cx="247" cy="144" rx="11" ry="5" transform="rotate(88 247 144)"/>
+                <ellipse cx="244" cy="123" rx="11" ry="5" transform="rotate(105 244 123)"/>
+                <ellipse cx="236" cy="103" rx="11" ry="5" transform="rotate(122 236 103)"/>
+                <ellipse cx="223" cy="86" rx="10" ry="4.5" transform="rotate(138 223 86)"/>
+                <ellipse cx="208" cy="72" rx="9" ry="4" transform="rotate(152 208 72)"/>
+                <!-- Inner wreath leaves -->
+                <ellipse cx="223" cy="172" rx="9" ry="4" transform="rotate(25 223 172)"/>
+                <ellipse cx="231" cy="153" rx="9" ry="4" transform="rotate(40 231 153)"/>
+                <ellipse cx="233" cy="133" rx="9" ry="4" transform="rotate(55 233 133)"/>
+                <ellipse cx="229" cy="113" rx="9" ry="4" transform="rotate(70 229 113)"/>
+                <ellipse cx="219" cy="96" rx="8.5" ry="3.8" transform="rotate(85 219 96)"/>
+              </g>
+
+              <!-- Golden Shining Star at Top Right of Figure -->
+              <polygon points="184,52 188,64 201,64 191,71 195,83 184,76 173,83 177,71 167,64 180,64"
+                       fill="url(#emblemGold)" stroke="#C78A00" stroke-width="1"/>
+
+              <!-- Rising Scholar Figure Reaching Toward Star -->
+              <circle cx="147" cy="95" r="10.5" fill="url(#emblemNavy)"/>
+              <path d="M115,98 C128,112 142,113 152,107 C163,99 173,86 180,76 C174,95 162,118 150,148 C139,122 126,109 115,98 Z"
+                    fill="url(#emblemNavy)"/>
+
+              <!-- Open Book Pages -->
+              <path d="M88,136 Q120,138 148,162 L148,196 Q120,174 88,176 Z" fill="#FFFFFF" stroke="#061E54" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M212,136 Q180,138 152,162 L152,196 Q180,174 212,176 Z" fill="#FFFFFF" stroke="#061E54" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Book Inner Lines -->
+              <path d="M97,148 Q121,150 141,167 M97,158 Q121,160 141,176 M97,168 Q121,169 141,184" stroke="#061E54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M203,148 Q179,150 159,167 M203,158 Q179,160 159,176 M203,168 Q179,169 159,184" stroke="#061E54" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Fountain Pen Nib Rising from Book Center -->
+              <path d="M150,164 L139,192 L150,204 L161,192 Z" fill="url(#emblemNavy)" stroke="#FFFFFF" stroke-width="1.5"/>
+              <line x1="150" y1="166" x2="150" y2="188" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="150" cy="189" r="2.2" fill="#FFFFFF"/>
+
+              <!-- Curved Ribbon Tails (Left & Right) -->
+              <path d="M18,225 L55,216 L65,256 L26,265 L36,244 Z" fill="#061E54" stroke="url(#emblemGold)" stroke-width="2.5"/>
+              <path d="M282,225 L245,216 L235,256 L274,265 L264,244 Z" fill="#061E54" stroke="url(#emblemGold)" stroke-width="2.5"/>
+
+              <!-- Main Curved Navy Ribbon Banner -->
+              <path d="M44,205 Q150,185 256,205 L248,252 Q150,232 52,252 Z"
+                    fill="url(#emblemNavy)" stroke="url(#emblemGold)" stroke-width="3.5" stroke-linejoin="round"/>
+
+              <!-- Ribbon Text: SHIKHA Institute -->
+              <text x="150" y="224" text-anchor="middle" fill="#FFFFFF" font-family="Merriweather, Georgia, serif" font-weight="900" font-size="25" letter-spacing="1.5">SHIKHA</text>
+              <text x="150" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Merriweather, Georgia, serif" font-weight="700" font-size="18.5" letter-spacing="0.5">Institute</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- CENTER: Brand Title, Hindi Tagline Pill & Sub-tagline -->
+        <div class="lg:col-span-5 text-center flex flex-col items-center justify-center px-1">
+          <!-- Main Heading: SHIKHA -->
+          <h1 class="font-display font-black text-5xl sm:text-6xl xl:text-[68px] text-navy-900 tracking-wide leading-none drop-shadow-sm">
+            SHIKHA
+          </h1>
+
+          <!-- Subtitle flanked by horizontal lines: — Institute — -->
+          <div class="flex items-center justify-center gap-3 w-full max-w-md my-1.5">
+            <span class="h-[2.5px] flex-1 bg-navy-900 rounded-full"></span>
+            <span class="font-display font-extrabold text-2xl sm:text-3xl xl:text-4xl text-navy-900 tracking-tight">
+              Institute
+            </span>
+            <span class="h-[2.5px] flex-1 bg-navy-900 rounded-full"></span>
+          </div>
+
+          <!-- Dark Navy Pill Badge: सीखो, समझो और आगे बढ़ो -->
+          <div class="mt-2 mb-3 bg-navy-900 text-white px-6 sm:px-8 py-2 sm:py-2.5 rounded-full shadow-md border border-navy-700">
+            <p class="font-hindi font-bold text-lg sm:text-2xl tracking-wide">
+              सीखो, समझो और आगे बढ़ो
+            </p>
+          </div>
+
+          <!-- Gold-Flanked Sub-tagline: Education • Knowledge • Success -->
+          <div class="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-lg">
+            <span class="h-[3px] w-10 sm:w-14 bg-gradient-to-r from-transparent via-gold-500 to-gold-400 rounded-full"></span>
+            <p class="font-display italic font-bold text-xs sm:text-base xl:text-lg text-navy-900 whitespace-nowrap">
+              Education <span class="text-gold-600 mx-1">•</span> Knowledge <span class="text-gold-600 mx-1">•</span> Success
+            </p>
+            <span class="h-[3px] w-10 sm:w-14 bg-gradient-to-l from-transparent via-gold-500 to-gold-400 rounded-full"></span>
+          </div>
+
+          <!-- Mobile-only Mission Banner -->
+          <div class="mt-3 lg:hidden bg-navy-900 text-white px-4 py-1.5 rounded-full text-sm font-script">
+            Your <span class="text-gold-400 font-bold">Success</span> Our Mission...
+          </div>
+        </div>
+
+        <!-- RIGHT: Student Hero Visual ("Dream Big Achieve More") -->
+        <div class="lg:col-span-4 flex justify-center lg:justify-start items-end relative">
+          <div class="relative w-64 sm:w-72 xl:w-80 rounded-2xl overflow-visible">
+            <!-- Student Portrait Image with Graceful Fallback -->
+            <div class="relative mx-auto w-60 h-60 sm:w-68 sm:h-68 rounded-2xl overflow-hidden border-4 border-white/90 shadow-lg bg-gradient-to-b from-sky-100 to-blue-200">
+              <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+                alt="Smiling SHIKHA Institute Student holding notebook"
+                class="w-full h-full object-cover object-top"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x420/0A2558/FFD700?text=SHIKHA+Scholar';"
+              />
+              <!-- Overlay Notebook Badge ("Dream Big Achieve More") matching the banner -->
+              <div class="absolute bottom-3 left-3 bg-gradient-to-br from-blue-700 to-navy-900 text-white px-3.5 py-2.5 rounded-lg shadow-xl border-l-4 border-gold-400 transform -rotate-6">
+                <p class="font-sans font-extrabold text-xs sm:text-sm leading-tight tracking-tight">Dream Big</p>
+                <p class="font-sans font-semibold text-[11px] sm:text-xs text-gold-300 leading-tight">Achieve More</p>
+              </div>
+              <!-- Thumbs-Up Success Badge -->
+              <div class="absolute bottom-3 right-3 bg-gold-400 text-navy-900 font-extrabold text-xs px-2.5 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                <span>👍</span>
+                <span>Top Results</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. MIDDLE 2-COLUMN GRID: OUR COURSES & WHY CHOOSE US      -->
+    <!-- ========================================================= -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+
+      <!-- LEFT CARD: OUR COURSES -->
+      <div class="academic-card-bg rounded-2xl shadow-card border border-white/90 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+
+        <!-- Header Pill Badge with Gold Side-Pointers -->
+        <div class="flex items-center justify-center mb-4">
+          <div class="flex items-center">
+            <!-- Left Gold Pointer -->
+            <div class="w-10 sm:w-14 h-2 bg-gradient-to-r from-transparent to-gold-500 rounded-l-full"></div>
+            <div class="w-3 h-4 bg-gold-400 -mr-1 transform skew-x-12 rounded-sm"></div>
+            <!-- Navy Pill -->
+            <div class="bg-navy-900 text-white px-7 sm:px-10 py-1.5 sm:py-2 rounded-full shadow-md z-10 border border-gold-400/40">
+              <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wide">Our Courses</h2>
+            </div>
+            <!-- Right Gold Pointer -->
+            <div class="w-3 h-4 bg-gold-400 -ml-1 transform -skew-x-12 rounded-sm"></div>
+            <div class="w-10 sm:w-14 h-2 bg-gradient-to-l from-transparent to-gold-500 rounded-r-full"></div>
+          </div>
+        </div>
+
+        <!-- 6 Colorful Subject Tiles Grid -->
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 my-auto">
+
+          <!-- 1. Maths -->
+          <button onclick="openCourseModal('Maths')" class="group tile-maths rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                <rect x="6" y="6" width="16" height="16" rx="3" fill="#FFFFFF"/>
+                <path d="M14 10V18M10 14H18" stroke="#0D47A1" stroke-width="2.8" stroke-linecap="round"/>
+                <rect x="26" y="6" width="16" height="16" rx="3" fill="#FFFFFF"/>
+                <path d="M30 14H38" stroke="#0D47A1" stroke-width="2.8" stroke-linecap="round"/>
+                <rect x="6" y="26" width="16" height="16" rx="3" fill="#FFFFFF"/>
+                <path d="M11 31L17 37M17 31L11 37" stroke="#0D47A1" stroke-width="2.8" stroke-linecap="round"/>
+                <rect x="26" y="26" width="16" height="16" rx="3" fill="#FFFFFF"/>
+                <path d="M30 34H38" stroke="#0D47A1" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="34" cy="30" r="1.5" fill="#0D47A1"/>
+                <circle cx="34" cy="38" r="1.5" fill="#0D47A1"/>
+              </svg>
+            </div>
+            <span class="font-sans font-bold text-xs sm:text-[13px] tracking-tight text-center leading-tight">Maths</span>
+          </button>
+
+          <!-- 2. Science -->
+          <button onclick="openCourseModal('Science')" class="group tile-science rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                <path d="M18 8H30M21 8V18L11 36C10.2 37.5 11.3 39.5 13 39.5H35C36.7 39.5 37.8 37.5 37 36L27 18V8" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 30H33L36 37H12L15 30Z" fill="#FFFFFF"/>
+                <circle cx="22" cy="24" r="2" fill="#FFFFFF"/>
+                <circle cx="27" cy="21" r="1.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <span class="font-sans font-bold text-xs sm:text-[13px] tracking-tight text-center leading-tight">Science</span>
+          </button>
+
+          <!-- 3. Social Science -->
+          <button onclick="openCourseModal('Social Science')" class="group tile-sst rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                <circle cx="24" cy="22" r="13" stroke="#FFFFFF" stroke-width="3"/>
+                <ellipse cx="24" cy="22" rx="6" ry="13" stroke="#FFFFFF" stroke-width="2.2"/>
+                <line x1="11" y1="22" x2="37" y2="22" stroke="#FFFFFF" stroke-width="2.2"/>
+                <path d="M15 38H33M24 35V38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-sans font-bold text-[11px] sm:text-xs tracking-tight text-center leading-tight">Social<br/>Science</span>
+          </button>
+
+          <!-- 4. Hindi -->
+          <button onclick="openCourseModal('Hindi')" class="group tile-hindi rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                <path d="M8 12C14 12 20 14 24 18C28 14 34 12 40 12V36C34 36 28 38 24 41C20 38 14 36 8 36V12Z" fill="#FFFFFF"/>
+                <line x1="24" y1="18" x2="24" y2="41" stroke="#4A148C" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <span class="font-sans font-bold text-xs sm:text-[13px] tracking-tight text-center leading-tight">Hindi</span>
+          </button>
+
+          <!-- 5. English -->
+          <button onclick="openCourseModal('English')" class="group tile-english rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <span class="font-sans font-black text-xl sm:text-2xl tracking-tighter text-white drop-shadow">ABC</span>
+            </div>
+            <span class="font-sans font-bold text-xs sm:text-[13px] tracking-tight text-center leading-tight">English</span>
+          </button>
+
+          <!-- 6. Grah Vigyan -->
+          <button onclick="openCourseModal('Grah Vigyan')" class="group tile-grah rounded-xl p-2.5 sm:p-3 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col items-center justify-between aspect-square cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center mt-1 group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                <path d="M8 23L24 10L40 23" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 21V38H20V29H28V38H35V21" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="font-sans font-bold text-[11px] sm:text-xs tracking-tight text-center leading-tight">Grah<br/>Vigyan</span>
+          </button>
+
+        </div>
+
+        <!-- Footer Tagline with Gold Lines -->
+        <div class="mt-4 pt-1 flex items-center justify-center gap-2 sm:gap-3">
+          <span class="h-[3px] flex-1 max-w-[70px] bg-gradient-to-r from-transparent to-gold-500 rounded-full"></span>
+          <p class="font-display italic font-bold text-xs sm:text-sm md:text-base text-navy-900 text-center">
+            Class 9 to 12 <span class="mx-1.5 text-navy-700 not-italic font-normal">|</span> Board Exam Special
+          </p>
+          <span class="h-[3px] flex-1 max-w-[70px] bg-gradient-to-l from-transparent to-gold-500 rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: WHY CHOOSE SHIKHA INSTITUTE? -->
+      <div class="bg-white rounded-2xl shadow-card border border-white/90 overflow-hidden flex flex-col justify-between relative">
+
+        <!-- Deep Navy Top Header Bar -->
+        <div class="bg-navy-900 py-2.5 px-4 text-center shadow-sm">
+          <h2 class="font-display font-bold text-lg sm:text-2xl text-white tracking-wide">
+            Why Choose <span class="text-gold-400">SHIKHA</span> Institute?
+          </h2>
+        </div>
+
+        <!-- Content Body: 5 Icon Badges + Book Stack & Graduation Cap -->
+        <div class="p-4 sm:p-5 flex-1 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gradient-to-b from-white via-sky-50/50 to-sky-100/70">
+
+          <!-- 5 Circular Navy Badges with Vertical Dividers -->
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-0 w-full sm:w-[76%] items-start">
+
+            <!-- 1. Expert Faculty -->
+            <div class="flex flex-col items-center text-center px-1 sm:border-r border-navy-900/15">
+              <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-navy-900 border-2 border-gold-400 shadow-md flex items-center justify-center mb-2">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                </svg>
+              </div>
+              <span class="font-sans font-bold text-xs text-navy-900 leading-tight">Expert<br/>Faculty</span>
+            </div>
+
+            <!-- 2. Excellent Results -->
+            <div class="flex flex-col items-center text-center px-1 sm:border-r border-navy-900/15">
+              <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-navy-900 border-2 border-gold-400 shadow-md flex items-center justify-center mb-2">
+                <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                </svg>
+              </div>
+              <span class="font-sans font-bold text-xs text-navy-900 leading-tight">Excellent<br/>Results</span>
+            </div>
+
+            <!-- 3. Quality Education -->
+            <div class="flex flex-col items-center text-center px-1 sm:border-r border-navy-900/15">
+              <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-navy-900 border-2 border-gold-400 shadow-md flex items-center justify-center mb-2">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <span class="font-sans font-bold text-xs text-navy-900 leading-tight">Quality<br/>Education</span>
+            </div>
+
+            <!-- 4. Personal Guidance -->
+            <div class="flex flex-col items-center text-center px-1 sm:border-r border-navy-900/15">
+              <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-navy-900 border-2 border-gold-400 shadow-md flex items-center justify-center mb-2">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+              </div>
+              <span class="font-sans font-bold text-xs text-navy-900 leading-tight">Personal<br/>Guidance</span>
+            </div>
+
+            <!-- 5. Bright Future -->
+            <div class="flex flex-col items-center text-center px-1 col-span-2 sm:col-span-1">
+              <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-navy-900 border-2 border-gold-400 shadow-md flex items-center justify-center mb-2">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <span class="font-sans font-bold text-xs text-navy-900 leading-tight">Bright<br/>Future</span>
+            </div>
+
+          </div>
+
+          <!-- Right Side Visual: Stack of Books Topped with Mortarboard Graduation Cap -->
+          <div class="w-32 sm:w-[24%] flex justify-center items-center shrink-0">
+            <svg viewBox="0 0 160 155" class="w-32 h-32 drop-shadow-md">
+              <!-- Graduation Cap (Mortarboard) -->
+              <polygon points="80,8 148,30 80,50 12,30" fill="#1F242D" stroke="#000" stroke-width="1"/>
+              <path d="M42,38 L42,56 Q80,68 118,56 L118,38 L80,50 Z" fill="#2A303C"/>
+              <!-- Gold Tassel -->
+              <circle cx="80" cy="29" r="3.5" fill="#FFD700"/>
+              <path d="M80,29 L136,44 L136,76" stroke="#FFC107" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <rect x="132" y="74" width="8" height="14" rx="2" fill="#FFD700"/>
+
+              <!-- Book 1 (Top - Blue) -->
+              <rect x="24" y="64" width="112" height="22" rx="4" fill="#1565C0"/>
+              <rect x="30" y="68" width="102" height="14" rx="2" fill="#FFFDE7"/>
+              <line x1="34" y1="73" x2="128" y2="73" stroke="#BDBDBD" stroke-width="1.5"/>
+              <line x1="34" y1="77" x2="128" y2="77" stroke="#BDBDBD" stroke-width="1.5"/>
+
+              <!-- Book 2 (Middle - Crimson Red) -->
+              <rect x="18" y="88" width="124" height="24" rx="4" fill="#C62828"/>
+              <rect x="24" y="92" width="114" height="16" rx="2" fill="#FFFDE7"/>
+              <line x1="28" y1="98" x2="134" y2="98" stroke="#BDBDBD" stroke-width="1.5"/>
+              <line x1="28" y1="103" x2="134" y2="103" stroke="#BDBDBD" stroke-width="1.5"/>
+
+              <!-- Book 3 (Bottom - Emerald Green) -->
+              <rect x="14" y="114" width="132" height="26" rx="4" fill="#2E7D32"/>
+              <rect x="20" y="118" width="122" height="18" rx="2" fill="#FFFDE7"/>
+              <line x1="24" y1="124" x2="138" y2="124" stroke="#BDBDBD" stroke-width="1.5"/>
+              <line x1="24" y1="130" x2="138" y2="130" stroke="#BDBDBD" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. BOTTOM 2-COLUMN GRID: SUCCESS STORIES & CONTACT US     -->
+    <!-- ========================================================= -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+
+      <!-- LEFT CARD: OUR SUCCESS STORIES -->
+      <div class="academic-card-bg rounded-2xl shadow-card border border-white/90 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+
+        <!-- Decorative Gold & Navy Corner Curves matching banner -->
+        <svg class="absolute top-0 left-0 w-24 h-16 pointer-events-none" viewBox="0 0 100 60" preserveAspectRatio="none">
+          <path d="M0,0 L45,0 Q35,28 100,45 Q30,38 0,25 Z" fill="#FFC107"/>
+        </svg>
+        <svg class="absolute bottom-0 left-0 right-0 w-full h-10 pointer-events-none" viewBox="0 0 600 40" preserveAspectRatio="none">
+          <path d="M0,34 Q300,38 600,0 L600,40 L0,40 Z" fill="#061E54"/>
+          <path d="M0,31 Q300,35 600,-3 L600,3 Q300,38 0,35 Z" fill="#FFC107"/>
+        </svg>
+
+        <!-- Header Pill: Our Success Stories -->
+        <div class="relative z-10 text-center">
+          <div class="inline-block bg-navy-900 text-white px-7 sm:px-9 py-1.5 sm:py-2 rounded-full shadow-md border border-gold-400/40">
+            <h2 class="font-display font-bold text-xl sm:text-2xl tracking-wide">
+              Our <span class="text-gold-400">Success</span> Stories
+            </h2>
+          </div>
+          <p class="mt-2 font-sans font-bold text-xs sm:text-sm md:text-base text-navy-950 leading-snug">
+            Shikha Institute ke chhatra<br class="hidden sm:inline"/>
+            har saal banate hain naye mukaam!
+          </p>
+        </div>
+
+        <!-- 3 Circular Topper Cards + Cursive Callout ("Join Us... Be a Topper!") -->
+        <div class="relative z-10 mt-3 mb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+
+          <!-- 3 Topper Cards -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-[74%]">
+
+            <!-- Topper 1: 98% Class 10 -->
+            <div class="flex flex-col items-center">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 gold-gradient-bg shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=300&q=80"
+                  alt="Class 10 Topper 98%"
+                  class="w-full h-full object-cover rounded-full border-2 border-white bg-sky-100"
+                  onerror="this.onerror=null;this.src='https://placehold.co/200x200/061E54/FFD700?text=98%25';"
+                />
+              </div>
+              <div class="-mt-2.5 bg-navy-900 text-white px-3 sm:px-4 py-1 rounded shadow-md border border-gold-400/60 text-center ribbon-banner w-full max-w-[115px]">
+                <p class="font-display font-extrabold text-gold-400 text-sm sm:text-base leading-none">98%</p>
+                <p class="font-sans font-semibold text-[10px] sm:text-xs text-white leading-tight mt-0.5">Class 10</p>
+              </div>
+            </div>
+
+            <!-- Topper 2: 95% Class 12 -->
+            <div class="flex flex-col items-center">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 gold-gradient-bg shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80"
+                  alt="Class 12 Topper 95%"
+                  class="w-full h-full object-cover rounded-full border-2 border-white bg-sky-100"
+                  onerror="this.onerror=null;this.src='https://placehold.co/200x200/061E54/FFD700?text=95%25';"
+                />
+              </div>
+              <div class="-mt-2.5 bg-navy-900 text-white px-3 sm:px-4 py-1 rounded shadow-md border border-gold-400/60 text-center ribbon-banner w-full max-w-[115px]">
+                <p class="font-display font-extrabold text-gold-400 text-sm sm:text-base leading-none">95%</p>
+                <p class="font-sans font-semibold text-[10px] sm:text-xs text-white leading-tight mt-0.5">Class 12</p>
+              </div>
+            </div>
+
+            <!-- Topper 3: 96% Class 10 -->
+            <div class="flex flex-col items-center">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 gold-gradient-bg shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80"
+                  alt="Class 10 Topper 96%"
+                  class="w-full h-full object-cover rounded-full border-2 border-white bg-sky-100"
+                  onerror="this.onerror=null;this.src='https://placehold.co/200x200/061E54/FFD700?text=96%25';"
+                />
+              </div>
+              <div class="-mt-2.5 bg-navy-900 text-white px-3 sm:px-4 py-1 rounded shadow-md border border-gold-400/60 text-center ribbon-banner w-full max-w-[115px]">
+                <p class="font-display font-extrabold text-gold-400 text-sm sm:text-base leading-none">96%</p>
+                <p class="font-sans font-semibold text-[10px] sm:text-xs text-white leading-tight mt-0.5">Class 10</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Cursive Callout: Join Us... Be a Topper! -->
+          <div class="sm:w-[26%] text-center transform -rotate-12 select-none shrink-0">
+            <p class="font-script font-bold text-navy-900 text-xl sm:text-2xl leading-none">Join Us...</p>
+            <p class="font-script font-bold text-navy-900 text-lg sm:text-xl leading-tight">Be a</p>
+            <p class="font-script font-bold text-navy-900 text-2xl sm:text-3xl leading-none">Topper!</p>
+            <svg class="w-24 h-4 mx-auto mt-1" viewBox="0 0 110 18">
+              <path d="M5,15 Q55,3 105,6" stroke="#FFC107" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: CONTACT US -->
+      <div class="bg-navy-900 rounded-2xl shadow-card border border-navy-700 text-white flex flex-col justify-between relative overflow-hidden">
+
+        <!-- Sunset Glow & Graduation Silhouette Illustration on Bottom-Right -->
+        <div class="absolute bottom-9 right-0 w-64 h-44 pointer-events-none opacity-90">
+          <svg viewBox="0 0 260 180" class="w-full h-full" preserveAspectRatio="xMaxYMax slice">
+            <defs>
+              <radialGradient id="sunsetGlow" cx="65%" cy="75%" r="60%">
+                <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9"/>
+                <stop offset="45%" stop-color="#FFB300" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#061E54" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="260" height="180" fill="url(#sunsetGlow)"/>
+            <!-- Floating Graduation Caps in Air -->
+            <g fill="#081C4A">
+              <polygon points="105,22 120,27 105,32 90,27"/>
+              <polygon points="150,12 166,17 150,22 134,17"/>
+              <polygon points="195,28 212,34 195,40 178,34"/>
+              <polygon points="135,45 148,49 135,53 122,49"/>
+            </g>
+            <!-- Celebrating Graduate Silhouettes -->
+            <g fill="#071A47">
+              <!-- Left Student -->
+              <circle cx="115" cy="112" r="8"/>
+              <path d="M103,180 L107,125 L123,125 L128,180 Z"/>
+              <path d="M107,128 L92,98 L98,95 L112,123 Z"/>
+              <!-- Center Student -->
+              <circle cx="152" cy="106" r="9"/>
+              <path d="M138,180 L142,120 L162,120 L166,180 Z"/>
+              <path d="M143,122 L132,88 L138,86 L149,118 Z"/>
+              <path d="M161,122 L174,90 L168,88 L155,118 Z"/>
+              <!-- Right Student -->
+              <circle cx="192" cy="110" r="8.5"/>
+              <path d="M178,180 L182,123 L202,123 L206,180 Z"/>
+              <path d="M198,125 L215,92 L209,89 L192,120 Z"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Main Contact Content Grid -->
+        <div class="relative z-10 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+
+          <!-- Left Column: Title + Phone, Email, Location -->
+          <div class="sm:col-span-7 space-y-3">
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">
+              Contact Us
+            </h2>
+
+            <ul class="space-y-2.5 pt-1">
+              <!-- Phone -->
+              <li>
+                <a href="tel:+916398328864" class="inline-flex items-center gap-3 group hover:text-gold-400 transition-colors">
+                  <span class="w-8 h-8 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 shadow group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                  </span>
+                  <span class="font-sans font-bold text-base sm:text-lg tracking-wide">+91 6398328864</span>
+                </a>
+              </li>
+
+              <!-- Email -->
+              <li>
+                <a href="mailto:info@shikhainstitute.in" class="inline-flex items-center gap-3 group hover:text-gold-400 transition-colors">
+                  <span class="w-8 h-8 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 shadow group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </span>
+                  <span class="font-sans font-semibold text-sm sm:text-base break-all">info@shikhainstitute.in</span>
+                </a>
+              </li>
+
+              <!-- Location -->
+              <li class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 shadow">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                </span>
+                <span class="font-sans font-semibold text-base sm:text-lg">India</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Apply Now CTA Pill & Tagline -->
+          <div class="sm:col-span-5 flex flex-col items-center text-center justify-center">
+            <button
+              onclick="openApplyModal()"
+              class="gold-gradient-bg text-navy-950 font-sans font-extrabold text-lg sm:text-xl px-6 py-3 rounded-full shadow-gold-glow hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-2 cursor-pointer border-2 border-yellow-200"
+            >
+              <span>Apply Now</span>
+              <span class="w-6 h-6 rounded-full bg-navy-950 text-gold-400 flex items-center justify-center text-sm font-black">➜</span>
+            </button>
+
+            <div class="mt-3">
+              <p class="font-script font-bold text-white text-lg sm:text-xl leading-tight">
+                Start Your Learning<br/>
+                Journey <span class="text-gold-400">Today!</span>
+              </p>
+              <svg class="w-32 h-3 mx-auto mt-1" viewBox="0 0 130 14">
+                <path d="M4,11 Q65,2 126,5" stroke="#FFD700" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Gold Wave Divider & Footer Strip -->
+        <div class="relative z-10 bg-navy-950/90 border-t-2 border-gold-400 px-4 py-2.5 flex items-center justify-center gap-2.5 text-center">
+          <!-- Open Book Icon -->
+          <svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <p class="font-sans text-xs sm:text-sm md:text-base tracking-wide">
+            <strong class="font-extrabold text-white">SHIKHA</strong>
+            <span class="italic text-white/95"> Institute – Learn, Practice, Excel</span>
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE MODAL 1: COURSE SYLLABUS & BATCH DETAILS      -->
+  <!-- ========================================================= -->
+  <div id="courseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4" onclick="closeCourseModal(event)">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-gold-400 animate-[fadeIn_0.2s_ease-out]" onclick="event.stopPropagation()">
+      <div id="courseModalHeader" class="bg-navy-900 text-white p-5 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Class 9 to 12 • Board Exam Special</span>
+          <h3 id="courseModalTitle" class="font-display font-black text-2xl mt-0.5">Subject Name</h3>
+        </div>
+        <button onclick="closeCourseModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="courseModalDesc" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="bg-sky-50 rounded-xl p-3.5 border border-sky-200 space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="font-semibold text-navy-900">Target Classes:</span>
+            <span class="font-bold text-navy-700">Class 9th, 10th, 11th & 12th</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold text-navy-900">Batch Timings:</span>
+            <span id="courseModalTiming" class="font-bold text-navy-700">Morning & Evening Batches</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold text-navy-900">Test Series:</span>
+            <span class="font-bold text-emerald-700">Weekly Board Pattern Tests</span>
+          </div>
+        </div>
+        <div class="flex gap-3 pt-1">
+          <button onclick="enrollFromCourse()" class="flex-1 gold-gradient-bg text-navy-950 font-extrabold py-2.5 px-4 rounded-xl shadow hover:brightness-105 transition cursor-pointer">
+            Enroll in This Course ➜
+          </button>
+          <button onclick="closeCourseModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE MODAL 2: APPLY NOW / ADMISSION FORM           -->
+  <!-- ========================================================= -->
+  <div id="applyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4" onclick="closeApplyModal(event)">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-gold-400" onclick="event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-400">
+        <div>
+          <h3 class="font-display font-black text-xl sm:text-2xl">
+            Admission Enquiry – <span class="text-gold-400">SHIKHA</span>
+          </h3>
+          <p class="font-hindi text-xs text-sky-200 mt-0.5">सीखो, समझो और आगे बढ़ो • Class 9 to 12</p>
+        </div>
+        <button onclick="closeApplyModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Admission Form -->
+      <form id="admissionForm" onsubmit="handleAdmissionSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1">Student Full Name *</label>
+          <input type="text" id="studentName" required placeholder="Enter student's full name"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-gold-400 outline-none text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1">Select Class *</label>
+            <select id="studentClass" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-gold-400 outline-none text-sm bg-white">
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10" selected>Class 10 (Board Special)</option>
+              <option value="Class 11">Class 11</option>
+              <option value="Class 12">Class 12 (Board Special)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1">Mobile Number *</label>
+            <input type="tel" id="studentPhone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 XXXXX XXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-gold-400 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Select Subjects</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="Maths" class="accent-navy-900 w-4 h-4" checked> Maths
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="Science" class="accent-navy-900 w-4 h-4" checked> Science
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="Social Science" class="accent-navy-900 w-4 h-4"> Social Science
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="Hindi" class="accent-navy-900 w-4 h-4"> Hindi
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="English" class="accent-navy-900 w-4 h-4"> English
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-sky-50 cursor-pointer">
+              <input type="checkbox" name="subjects" value="Grah Vigyan" class="accent-navy-900 w-4 h-4"> Grah Vigyan
+            </label>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full gold-gradient-bg text-navy-950 font-extrabold text-base py-3 rounded-xl shadow-gold-glow hover:brightness-105 transition cursor-pointer">
+          Submit Application ➜
+        </button>
+      </form>
+
+      <!-- Instant Confirmation State (Hidden initially) -->
+      <div id="admissionSuccess" class="hidden p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl font-bold border-2 border-emerald-500">
+          ✓
+        </div>
+        <h4 class="font-display font-black text-2xl text-navy-900">Application Received!</h4>
+        <p id="confirmationText" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 text-xs text-navy-900 font-semibold">
+          Direct Helpline: <a href="tel:+916398328864" class="underline font-bold">+91 6398328864</a> • info@shikhainstitute.in
+        </div>
+        <button onclick="resetAndCloseApplyModal()" class="bg-navy-900 text-white font-bold px-6 py-2.5 rounded-xl hover:bg-navy-800 transition cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    const courseData = {
+      'Maths': {
+        desc: 'Complete NCERT & Board Exam mastery covering Algebra, Trigonometry, Coordinate Geometry, Mensuration, and Calculus (Class 11–12) with daily practice sheets and shortcut tricks.',
+        timing: '4:00 PM – 5:15 PM (Mon–Sat)'
+      },
+      'Science': {
+        desc: 'Concept-driven Physics, Chemistry & Biology classes with visual diagrams, numerical problem-solving workshops, and previous 10-year board paper analysis.',
+        timing: '5:15 PM – 6:30 PM (Mon–Sat)'
+      },
+      'Social Science': {
+        desc: 'Structured notes, map-work practice, and answer-writing techniques for History, Geography, Political Science, and Economics to score 95+ in Board Exams.',
+        timing: '3:00 PM – 4:00 PM (Tue, Thu, Sat)'
+      },
+      'Hindi': {
+        desc: 'Comprehensive Vyakaran (Grammar), Sahitya, nibandh lekhan, and patra lekhan guidance tailored for UP Board & CBSE Class 9–12 students.',
+        timing: '3:00 PM – 4:00 PM (Mon, Wed, Fri)'
+      },
+      'English': {
+        desc: 'Strong foundation in English Grammar, Literature prose & poetry, unseen comprehension, and formal writing skills along with spoken confidence.',
+        timing: '6:30 PM – 7:30 PM (Mon, Wed, Fri)'
+      },
+      'Grah Vigyan': {
+        desc: 'Dedicated Home Science (Grah Vigyan) preparation covering nutrition, family resource management, health, and practical file guidance for high board scores.',
+        timing: '6:30 PM – 7:30 PM (Tue, Thu, Sat)'
+      }
+    };
+
+    let selectedSubjectForEnroll = 'Maths';
+
+    function openCourseModal(subject) {
+      selectedSubjectForEnroll = subject;
+      const info = courseData[subject];
+      document.getElementById('courseModalTitle').textContent = subject;
+      document.getElementById('courseModalDesc').textContent = info.desc;
+      document.getElementById('courseModalTiming').textContent = info.timing;
+
+      const modal = document.getElementById('courseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCourseModal(event) {
+      if (!event || event.target.id === 'courseModal') {
+        const modal = document.getElementById('courseModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function enrollFromCourse() {
+      closeCourseModal();
+      openApplyModal(selectedSubjectForEnroll);
+    }
+
+    function openApplyModal(preselectSubject) {
+      document.getElementById('admissionForm').classList.remove('hidden');
+      document.getElementById('admissionSuccess').classList.add('hidden');
+
+      if (preselectSubject) {
+        const checkboxes = document.querySelectorAll('input[name="subjects"]');
+        checkboxes.forEach(cb => {
+          cb.checked = (cb.value === preselectSubject);
+        });
+      }
+
+      const modal = document.getElementById('applyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeApplyModal(event) {
+      if (!event || event.target.id === 'applyModal') {
+        const modal = document.getElementById('applyModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleAdmissionSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const studentClass = document.getElementById('studentClass').value;
+      const phone = document.getElementById('studentPhone').value.trim();
+      const checkedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked'))
+        .map(cb => cb.value);
+
+      const subjectsText = checkedSubjects.length > 0 ? checkedSubjects.join(', ') : 'All Subjects';
+
+      document.getElementById('confirmationText').innerHTML =
+        `Thank you, <strong>${name}</strong>! Your admission enquiry for <strong>${studentClass}</strong> (${subjectsText}) has been registered. Our academic counselor will call you shortly on <strong>${phone}</strong>.`;
+
+      document.getElementById('admissionForm').classList.add('hidden');
+      document.getElementById('admissionSuccess').classList.remove('hidden');
+    }
+
+    function resetAndCloseApplyModal() {
+      document.getElementById('admissionForm').reset();
+      closeApplyModal();
+    }
+  </script>
+</body>
+</html>
